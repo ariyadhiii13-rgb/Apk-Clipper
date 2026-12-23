@@ -33,9 +33,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
+        working-directory: clipviral-android
         run: gradle assembleDebug --stacktrace --no-daemon
 
       - name: Rename APK
+        working-directory: clipviral-android
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk dist/ClipViral-auto-clipper.apk
@@ -45,5 +47,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ClipViral-APK
-          path: dist/ClipViral-auto-clipper.apk
+          path: clipviral-android/dist/ClipViral-auto-clipper.apk
           retention-days: 30
